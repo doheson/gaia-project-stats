@@ -13,6 +13,9 @@ export default async function handler(req, res) {
         Authorization: `Bearer ${key}`,
       },
     })
+    if (!response.ok) {
+      return res.status(500).json({ ok: false, supabaseStatus: response.status })
+    }
     return res.status(200).json({ ok: true, supabaseStatus: response.status })
   } catch (err) {
     return res.status(500).json({ ok: false, error: err.message })
